@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.infolegalge/legal-ge",
-  "description": "Find verified legal specialists in Georgia from natural-language queries. Wraps the public legal.ge Ask API as MCP tools: find_legal_specialists (matched practice areas + ranked verified specialists with profile URLs) and classify_legal_intent (intent classification only). Supports Georgian, English, and Russian.",
+  "description": "Find verified legal specialists in Georgia from natural-language queries. Trilingual (ka/en/ru).",
   "repository": {
     "url": "https://github.com/infolegalge/legal.ge-mcp",
     "source": "github"
