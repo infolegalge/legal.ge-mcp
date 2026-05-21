@@ -31,7 +31,7 @@ const BASE_URL = (process.env.LEGALGE_BASE_URL ?? 'https://legal.ge').replace(
   '',
 )
 const PACKAGE_NAME = 'legalge-mcp'
-const PACKAGE_VERSION = '0.1.0'
+const PACKAGE_VERSION = '0.1.1'
 const REQUEST_TIMEOUT_MS = 30_000
 
 const server = new Server(

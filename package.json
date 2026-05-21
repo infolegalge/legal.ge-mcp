@@ -1,6 +1,7 @@
 {
   "name": "@legalge/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.infolegalge/legal-ge",
   "description": "MCP server for legal.ge — find verified legal specialists in Georgia from natural-language queries via Claude Desktop, Cursor, or any MCP-aware client.",
   "type": "module",
   "main": "dist/index.js",
