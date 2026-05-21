@@ -1,0 +1,47 @@
+{
+  "name": "@legalge/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for legal.ge — find verified legal specialists in Georgia from natural-language queries via Claude Desktop, Cursor, or any MCP-aware client.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "legalge-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build",
+    "test": "npx tsx test/smoke.ts"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "legal",
+    "georgia",
+    "lawyer",
+    "directory",
+    "ai-agent",
+    "anthropic"
+  ],
+  "author": "legal.ge",
+  "license": "MIT",
+  "homepage": "https://legal.ge",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/infolegalge/legal.ge-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
