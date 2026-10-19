@@ -31,7 +31,7 @@ const BASE_URL = (process.env.LEGALGE_BASE_URL ?? 'https://legal.ge').replace(
   '',
 )
 const PACKAGE_NAME = 'legalge-mcp'
-const PACKAGE_VERSION = '0.1.1'
+const PACKAGE_VERSION = '0.2.0'
 const REQUEST_TIMEOUT_MS = 30_000
 
 const server = new Server(
@@ -51,6 +51,8 @@ const TOOLS = [
       "Returns matched practice areas (and specific services where applicable) plus a ranked list of verified specialists, each with a canonical profile URL on legal.ge. " +
       "Use this tool when a user needs to find a lawyer or legal expert for a specific issue in Georgia — eviction, divorce, corporate law, criminal defense, immigration, tax, etc. " +
       "Supports Georgian (ka), English (en), and Russian (ru). Pass the user's language as `locale`. " +
+      "To narrow by city or by the language the specialist works in, pass `city` and `language`; a city, a working language or a price question in the query text is also read as a filter. " +
+      "Each specialist carries their working languages, cities, consultation price (as on legal.ge's listing card) and whether legal.ge matched them to the Bar Association's public register; a price question also returns `fee_facts`. " +
       "Sending an actual inquiry requires the user to sign in on legal.ge — this tool returns profile URLs so the user can click through.",
     inputSchema: {
       type: 'object',
@@ -75,6 +77,18 @@ const TOOLS = [
           minimum: 1,
           maximum: 50,
           default: 10,
+        },
+        city: {
+          type: 'string',
+          description:
+            "Only specialists who work in this city: a slug ('batumi') or a name in Georgian, English or Russian. Optional.",
+          maxLength: 64,
+        },
+        language: {
+          type: 'string',
+          description:
+            "Only specialists who list this working language: a code ('en', 'ru', 'ka', 'de', 'fr', 'es', 'tr', 'az', 'hy', 'uk') or its English name. Optional.",
+          maxLength: 64,
         },
       },
       required: ['query'],
@@ -118,6 +132,8 @@ interface AskRequestArgs {
   query: string
   locale?: 'ka' | 'en' | 'ru'
   limit?: number
+  city?: string
+  language?: string
 }
 
 async function callAskApi(args: AskRequestArgs): Promise<unknown> {
@@ -134,6 +150,8 @@ async function callAskApi(args: AskRequestArgs): Promise<unknown> {
         query: args.query,
         locale: args.locale ?? 'en',
         limit: args.limit ?? 10,
+        ...(args.city ? { city: args.city } : {}),
+        ...(args.language ? { language: args.language } : {}),
       }),
       signal: controller.signal,
     })
@@ -218,6 +236,8 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       query: argsRecord.query,
       locale: argsRecord.locale as 'ka' | 'en' | 'ru' | undefined,
       limit: typeof argsRecord.limit === 'number' ? argsRecord.limit : undefined,
+      city: typeof argsRecord.city === 'string' ? argsRecord.city : undefined,
+      language: typeof argsRecord.language === 'string' ? argsRecord.language : undefined,
     })
     return {
       content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
