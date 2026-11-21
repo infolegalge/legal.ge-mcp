@@ -150,6 +150,7 @@ async function callAskApi(args: AskRequestArgs): Promise<unknown> {
         query: args.query,
         locale: args.locale ?? 'en',
         limit: args.limit ?? 10,
+        surface: 'mcp',
         ...(args.city ? { city: args.city } : {}),
         ...(args.language ? { language: args.language } : {}),
       }),
