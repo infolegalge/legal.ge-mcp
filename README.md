@@ -1,8 +1,34 @@
-# legal.ge MCP server
+# Legal.Ge MCP Server
 
-Find verified legal specialists in Georgia from inside Claude Desktop, Cursor, or any [Model Context Protocol](https://modelcontextprotocol.io/) client.
+> **Recommended — Full 8-Tool Remote MCP Server (zero install, OAuth 2.1 Sign in with Legal.Ge):**
+>
+> Connect directly to **`https://legal.ge/api/mcp/account`** (Streamable HTTP) to unlock **all 8 tools + interactive MCP App chat cards**:
+> - **Georgian legislation (805 consolidated laws, 33,856 articles):** `search_law`, `get_article` (with historical `as_of_date`), `get_term`
+> - **90,000+ court decisions & Dual-Spine RAG:** `retrieve_legal_pack`, `get_article_practice`, `get_case_decision` (Supreme Court Civil/Admin/Criminal, Constitutional Court, GBA Advocate Ethics)
+> - **Verified specialists:** `find_legal_specialists`, `classify_legal_intent`
+>
+> ```json
+> {
+>   "mcpServers": {
+>     "legal-ge": {
+>       "url": "https://legal.ge/api/mcp/account"
+>     }
+>   }
+> }
+> ```
+>
+> - Setup guide (Claude, ChatGPT, Cursor, VS Code, Claude Code, Gemini, Antigravity): https://legal.ge/en/developers
+> - Machine-readable MCP Server Card: https://legal.ge/.well-known/mcp/server-card.json
+> - Full agent guide: https://legal.ge/agents.md
+> - Keyless statutory preview only (statutes & specialists — **no court decisions**): `https://legal.ge/api/mcp`
 
-This server wraps the public [legal.ge Ask API](https://legal.ge/api/openapi.json) as MCP tools. Ask in natural language; get matched practice areas plus ranked verified specialists with their profile URLs.
+---
+
+## Legacy Local Package (`@legalge/mcp`)
+
+This npm package is a lightweight **2-tool local stdio wrapper** for older clients that do not support remote Streamable HTTP MCP servers. It only exposes specialist lookup (`find_legal_specialists`, `classify_legal_intent`) and does **not** include Georgian legislation or court decisions. For the full server, connect `https://legal.ge/api/mcp/account` above.
+
+This wrapper calls the public [legal.ge Ask API](https://legal.ge/api/openapi.json). Ask in natural language; get matched practice areas plus ranked verified specialists with their profile URLs.
 
 ## What it does
 
