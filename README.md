@@ -16,23 +16,33 @@ No local package or pasted API key is needed. **If you found the npm package**, 
 
 Give an agent that can configure MCP this instruction.
 
-> Install Legal.ge MCP for Georgian legal research. Use Streamable HTTP at https://legal.ge/api/mcp/account. Let me sign in with Legal.ge. Check that get_article and get_case_decision are listed without spending LEX.
+> Install Legal.ge MCP for Georgian legal research. Name the connection `aili`. Use Streamable HTTP at https://legal.ge/api/mcp/account. Let me sign in with Legal.ge. Check that get_article and get_case_decision are listed without spending LEX.
 
-In a graphical client, add a remote connector called **Legal.ge**, paste the URL above, then approve the connection in your browser. Your client or organization may require an administrator to enable connectors.
+In a graphical client, add a remote connector called **AILI**, paste the URL above, then approve the connection in your browser. Your client or organization may require an administrator to enable connectors.
 
 ### Claude Code
 
 ```sh
-claude mcp add --transport http legalge https://legal.ge/api/mcp/account
+claude mcp add --transport http aili https://legal.ge/api/mcp/account
 ```
 
-Run `/mcp` in Claude Code, select `legalge` and authenticate.
+Run `/mcp` in Claude Code, select `aili` and authenticate. From the terminal, use `claude mcp login aili` and check with `claude mcp get aili`.
+
+If registration reports “The app name may not contain Legal.Ge”, add the connection under `aili`. Claude Code includes the connection name in its OAuth application name. Legal.ge rejects applications that appear to impersonate it. Existing working connections can keep their names.
+
+### Google Antigravity CLI
+
+```sh
+agy mcp add --type http aili https://legal.ge/api/mcp/account
+```
+
+In Antigravity CLI, open `/mcp`, select `aili` and choose Authenticate. Complete sign-in and check that the tools appear. Review each request that can spend LEX.
 
 ### Codex
 
 ```sh
-codex mcp add legalge --url https://legal.ge/api/mcp/account
-codex mcp login legalge
+codex mcp add aili --url https://legal.ge/api/mcp/account
+codex mcp login aili
 ```
 
 If you are already signed in, skip the login. Check the connection with `codex mcp list`.
@@ -44,7 +54,7 @@ Merge the entry into your client's existing settings. Some clients use different
 ```json
 {
   "mcpServers": {
-    "legalge": {
+    "aili": {
       "type": "http",
       "url": "https://legal.ge/api/mcp/account"
     }

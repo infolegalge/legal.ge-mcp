@@ -15,8 +15,10 @@ test('first install target, sample HTTP config and both CLI commands agree',()=>
   const doc=read('README.md')
   assert.equal(doc.match(/https:\/\/legal\.ge\/api\/mcp[^\s`]*/)[0],endpoint)
   const config=JSON.parse(doc.split('```json\n')[1].split('```')[0])
-  assert.deepEqual(config.mcpServers.legalge,{type:'http',url:endpoint})
-  for(const cmd of ['codex mcp add legalge --url ','claude mcp add --transport http legalge '])assert.ok(doc.includes(cmd+endpoint))
+  assert.deepEqual(config.mcpServers.aili,{type:'http',url:endpoint})
+  for(const cmd of ['codex mcp add aili --url ','claude mcp add --transport http aili ','agy mcp add --type http aili '])assert.ok(doc.includes(cmd+endpoint))
+  assert.ok(doc.includes('claude mcp login aili'))
+  assert.doesNotMatch(doc,/claude mcp add --transport http legal[.-]?ge/i)
   assert.match(doc,/specialist lookup only/)
 })
 test('npm package and lock identify the two-tool compatibility client',()=>{
