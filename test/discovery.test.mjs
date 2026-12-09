@@ -19,3 +19,11 @@ test('first install target, sample HTTP config and both CLI commands agree',()=>
   for(const cmd of ['codex mcp add legalge --url ','claude mcp add --transport http legalge '])assert.ok(doc.includes(cmd+endpoint))
   assert.match(doc,/specialist lookup only/)
 })
+test('npm package and lock identify the two-tool compatibility client',()=>{
+  const pkg=JSON.parse(read('package.json')),lock=JSON.parse(read('package-lock.json'))
+  assert.ok(pkg.description.includes(endpoint))
+  assert.match(pkg.description,/two local tools/)
+  assert.equal(pkg.version,lock.packages[''].version)
+  assert.equal(pkg.version,lock.version)
+  assert.ok(read('src/index.ts').includes("const PACKAGE_VERSION = '"+pkg.version+"'"))
+})

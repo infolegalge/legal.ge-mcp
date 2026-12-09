@@ -88,6 +88,11 @@ async function main() {
     clientInfo: { name: 'smoke-test', version: '0.0.1' },
   })
   if (init.error) throw new Error(`initialize failed: ${init.error.message}`)
+  const info = init.result as { instructions?: string; serverInfo: { title?: string } }
+  if (!info.instructions?.includes('https://legal.ge/api/mcp/account') ||
+      info.serverInfo.title !== 'Legal.ge specialist directory') {
+    throw new Error('directory client must identify itself and point to hosted research')
+  }
   console.log('   ok\n')
 
   console.log('2. tools/list')
