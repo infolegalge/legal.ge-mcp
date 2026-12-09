@@ -1,143 +1,94 @@
-# Legal.Ge MCP Server
+# Legal.ge MCP · Georgian legal research
 
-> **Recommended — Full 8-Tool Remote MCP Server (zero install, OAuth 2.1 Sign in with Legal.Ge):**
->
-> Connect directly to **`https://legal.ge/api/mcp/account`** (Streamable HTTP) to unlock **all 8 tools + interactive MCP App chat cards**:
-> - **Georgian legislation (805 consolidated laws, 33,856 articles):** `search_law`, `get_article` (with historical `as_of_date`), `get_term`
-> - **90,000+ court decisions & Dual-Spine RAG:** `retrieve_legal_pack`, `get_article_practice`, `get_case_decision` (Supreme Court Civil/Admin/Criminal, Constitutional Court, GBA Advocate Ethics)
-> - **Verified specialists:** `find_legal_specialists`, `classify_legal_intent`
->
-> ```json
-> {
->   "mcpServers": {
->     "legal-ge": {
->       "url": "https://legal.ge/api/mcp/account"
->     }
->   }
-> }
-> ```
->
-> - Setup guide (Claude, ChatGPT, Cursor, VS Code, Claude Code, Gemini, Antigravity): https://legal.ge/en/developers
-> - Machine-readable MCP Server Card: https://legal.ge/.well-known/mcp/server-card.json
-> - Full agent guide: https://legal.ge/agents.md
-> - Keyless statutory preview only (statutes & specialists — **no court decisions**): `https://legal.ge/api/mcp`
+Connect your AI agent to [Legal.ge](https://legal.ge/en/developers) to research the law of **Georgia (საქართველო)**. Find legislation in force on a particular date, follow a provision into Supreme Court practice, inspect decision passages and find legal specialists. [AILI](https://legalai.ge) is the companion legal research assistant.
 
----
+**Install Legal.ge MCP** by connecting this remote Streamable HTTP server and signing in with Legal.ge using OAuth.
 
-## Legacy Local Package (`@legalge/mcp`)
+```text
+https://legal.ge/api/mcp/account
+```
 
-This npm package is a lightweight **2-tool local stdio wrapper** for older clients that do not support remote Streamable HTTP MCP servers. It only exposes specialist lookup (`find_legal_specialists`, `classify_legal_intent`) and does **not** include Georgian legislation or court decisions. For the full server, connect `https://legal.ge/api/mcp/account` above.
+No local package or pasted API key is needed. **If you found the npm package**, it is a compatibility client for specialist lookup only. Add the remote server above for legal research.
 
-This wrapper calls the public [legal.ge Ask API](https://legal.ge/api/openapi.json). Ask in natural language; get matched practice areas plus ranked verified specialists with their profile URLs.
+[English setup](https://legal.ge/en/developers) · [ქართული ინსტრუქცია](https://legal.ge/ka/developers) · [Инструкция](https://legal.ge/ru/developers) · [Agent guide](https://legal.ge/agents.md) · [Server card](https://legal.ge/.well-known/mcp/server-card.json)
 
-## What it does
+## Connect
 
-Exposes two tools:
+Give an agent that can configure MCP this instruction.
 
-- **`find_legal_specialists`** — describe a legal situation in natural language; get matched practice areas, specific services, and a ranked list of verified specialists, each with a profile URL on legal.ge.
-- **`classify_legal_intent`** — same matcher without the specialist lookup. Returns just the matched categories, useful when you want to identify the legal domain before deciding next steps.
+> Install Legal.ge MCP for Georgian legal research. Use Streamable HTTP at https://legal.ge/api/mcp/account. Let me sign in with Legal.ge. Check that get_article and get_case_decision are listed without spending LEX.
 
-Both tools support Georgian (`ka`), English (`en`), and Russian (`ru`). The matcher handles colloquial phrasings, legal jargon, and cross-script abbreviations (AML, KYC, MLC, ICC, etc.).
+In a graphical client, add a remote connector called **Legal.ge**, paste the URL above, then approve the connection in your browser. Your client or organization may require an administrator to enable connectors.
 
-## Trust contract
+### Claude Code
 
-- **Verified profiles only.** Every specialist returned is `verification_status='verified'` on legal.ge. Many are registered with the Georgian Bar Association — check `professional_orgs` on each result.
-- **Contact info is opt-in.** `contact.email` and `contact.phone` are populated only when the specialist has chosen to publish them. Otherwise null — the user signs in on legal.ge to send a message.
-- **Read-only.** This server cannot create inquiries, bookings, or any other side effects. It only queries.
-- **No keys required.** The legal.ge Ask API is public; rate-limited per IP.
+```sh
+claude mcp add --transport http legalge https://legal.ge/api/mcp/account
+```
 
-## Installation
+Run `/mcp` in Claude Code, select `legalge` and authenticate.
 
-### Claude Desktop
+### Codex
 
-Edit your `claude_desktop_config.json`:
+```sh
+codex mcp add legalge --url https://legal.ge/api/mcp/account
+codex mcp login legalge
+```
 
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+If you are already signed in, skip the login. Check the connection with `codex mcp list`.
 
-Add the legal.ge entry under `mcpServers`:
+### Clients that accept an HTTP MCP configuration
+
+Merge the entry into your client's existing settings. Some clients use different field names.
 
 ```json
 {
   "mcpServers": {
-    "legal-ge": {
-      "command": "npx",
-      "args": ["-y", "@legalge/mcp"]
+    "legalge": {
+      "type": "http",
+      "url": "https://legal.ge/api/mcp/account"
     }
   }
 }
 ```
 
-Restart Claude Desktop. The tools will appear in any conversation, callable when you ask about Georgian legal questions.
+An HTTP 401 with a sign-in challenge is expected before authentication. After sign-in, check the tool list. If you see only the two specialist tools, you connected the local directory client. Keep that configuration if needed and add the account URL as a separate connection.
 
-### Cursor
+## Try it
 
-Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per-project):
+- **English** — Find the Labour Code of Georgia. Show the article on paid annual leave, the minimum in working days and a source link.
+- **ქართული** — მოძებნე საქართველოს სამოქალაქო კოდექსის 317-ე მუხლის 2020 წლის 1 იანვრის რედაქცია და მიუთითე წყარო.
+- **Русский** — Найди решения Верховного суда Грузии по статье 317 Гражданского кодекса. Отдели позицию суда от доводов сторон.
 
-```json
-{
-  "mcpServers": {
-    "legal-ge": {
-      "command": "npx",
-      "args": ["-y", "@legalge/mcp"]
-    }
-  }
-}
-```
+Check the source, date and court's own reasoning before relying on an answer. If a historical text cannot be established, report the gap. Keep confidential facts out of search queries.
 
-### Other MCP-compatible clients
+| Research task | Tool |
+| --- | --- |
+| Find laws | `search_law` |
+| Read an article, optionally as of a date | `get_article` |
+| Check a legal definition | `get_term` |
+| Gather relevant statutes and decisions for a question | `retrieve_legal_pack` |
+| Trace court practice for an article | `get_article_practice` |
+| Inspect a decision and cited passages | `get_case_decision` |
+| Find verified specialists | `find_legal_specialists` |
+| Identify a practice area | `classify_legal_intent` |
 
-Any client that supports stdio-transport MCP servers can use this. Configuration shape:
+Research results can include Supreme Court, Constitutional Court and Georgian Bar Association ethics materials. Coverage varies by tool and source. These are research and discovery tools. They do not file documents or contact lawyers.
 
-- Command: `npx`
-- Args: `["-y", "@legalge/mcp"]`
-- Transport: stdio
-- Optional env: `LEGALGE_BASE_URL` (defaults to `https://legal.ge`)
+## Access and charges
 
-## Example conversations
+The account connection uses your Legal.ge permissions. Some reads spend **LEX**. Review the [current prices and limits](https://legal.ge/agents.md) before requesting court research or bulk reads. Signing in alone does not buy credits. Never paste a password or access token into chat.
 
-After installing, try asking Claude (or any MCP-aware agent):
+| Connection | Use |
+| --- | --- |
+| `https://legal.ge/api/mcp/account` | Recommended. Sign in for the full research suite. |
+| `https://legal.ge/api/mcp` | Limited public preview without sign-in. Legislation and specialist lookup within public limits. Court research requires authentication. |
+| `@legalge/mcp` on npm | Existing local stdio users who need only specialist search and practice-area classification. |
 
-> "Find me a Georgian lawyer who handles eviction defense for tenants in Tbilisi."
+[Privacy](https://legal.ge/en/privacy) · [Terms](https://legal.ge/en/terms) · [Support](https://legal.ge/en/contact)
 
-> "I was just laid off in Georgia without notice. Who can help me?"
+## Maintaining the local directory client
 
-> "ვინ შემიძლია მქონდეს ბინის ნასყიდობის ხელშეკრულების შესადგენად?"
+`npx -y @legalge/mcp` starts the two-tool stdio client. It forwards search terms to the public Legal.ge Ask API. For development, use `npm ci`, `npm run build` and `npm test` (live public smoke checks). Set `LEGALGE_BASE_URL` only for a trusted alternative deployment. The [MIT license](LICENSE) applies to this repository. The hosted service has separate terms.
 
-The agent will call `find_legal_specialists` with the appropriate locale and surface verified specialists by name + profile URL + practice area.
-
-## Development
-
-```bash
-# install dependencies
-npm install
-
-# run locally against legal.ge
-npm run dev
-
-# point at staging
-LEGALGE_BASE_URL=https://staging.legal.ge npm run dev
-
-# build
-npm run build
-```
-
-## Configuration
-
-| Env var | Default | Purpose |
-|---|---|---|
-| `LEGALGE_BASE_URL` | `https://legal.ge` | Override the API endpoint (e.g. for local testing) |
-
-## API reference
-
-The underlying HTTP API is documented at <https://legal.ge/api/openapi.json>. This MCP server is a thin wrapper — you can also call the API directly without MCP if you prefer.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-## About legal.ge
-
-[legal.ge](https://legal.ge) is the verified directory of legal specialists in Georgia (the country). Trilingual platform (Georgian, English, Russian). Browse practice areas, find lawyers and law firms, request consultations.
-
-See [legal.ge/llms.txt](https://legal.ge/llms.txt) for the AI-agent contract.
+The official MCP Registry entry in `server.json` describes the hosted service. Its release number is independent of the npm client's version.

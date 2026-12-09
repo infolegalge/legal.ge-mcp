@@ -1,0 +1,21 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const read = name => readFileSync(new URL('../'+name,import.meta.url),'utf8')
+const listing = JSON.parse(read('server.json'))
+const endpoint = 'https://legal.ge/api/mcp/account'
+test('registry selects only the supported research transport',()=>{
+  assert.equal(listing.name,'io.github.infolegalge/legal-ge')
+  assert.deepEqual(listing.remotes,[{type:'streamable-http',url:endpoint}])
+  assert.equal(listing.packages,undefined)
+  assert.ok(listing.description.length<=100)
+  assert.match(listing.description,/Georgian law/)
+})
+test('first install target, sample HTTP config and both CLI commands agree',()=>{
+  const doc=read('README.md')
+  assert.equal(doc.match(/https:\/\/legal\.ge\/api\/mcp[^\s`]*/)[0],endpoint)
+  const config=JSON.parse(doc.split('```json\n')[1].split('```')[0])
+  assert.deepEqual(config.mcpServers.legalge,{type:'http',url:endpoint})
+  for(const cmd of ['codex mcp add legalge --url ','claude mcp add --transport http legalge '])assert.ok(doc.includes(cmd+endpoint))
+  assert.match(doc,/specialist lookup only/)
+})
