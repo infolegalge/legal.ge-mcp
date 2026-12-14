@@ -1,6 +1,6 @@
 # Legal.ge MCP · Georgian legal research
 
-Connect your AI agent to [Legal.ge](https://legal.ge/en/developers) to research the law of **Georgia (საქართველო)**. Find legislation in force on a particular date, follow a provision into Supreme Court practice, inspect decision passages and find legal specialists. [AILI](https://legalai.ge) is the companion legal research assistant.
+Connect your AI agent to [Legal.ge](https://legal.ge/en/developers) to research the law of **Georgia (საქართველო)**. Find legislation in force on a particular date, follow a provision into Supreme Court practice, inspect decision passages and find legal specialists. [AILI](https://aili.ge) is the companion legal research assistant.
 
 **Install Legal.ge MCP** by connecting this remote Streamable HTTP server and signing in with Legal.ge using OAuth.
 
