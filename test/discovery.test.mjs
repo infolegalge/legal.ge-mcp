@@ -29,3 +29,15 @@ test('npm package and lock identify the two-tool compatibility client',()=>{
   assert.equal(pkg.version,lock.version)
   assert.ok(read('src/index.ts').includes("const PACKAGE_VERSION = '"+pkg.version+"'"))
 })
+test('the hosted listing and local package lead to the multilingual setup guide',()=>{
+  const doc=read('README.md')
+  assert.equal(listing.websiteUrl,'https://legal.ge/en/mcp')
+  assert.equal(JSON.parse(read('package.json')).homepage,listing.websiteUrl)
+  for(const locale of ['ka','en','ru'])assert.ok(doc.includes('https://legal.ge/'+locale+'/mcp)'))
+  const prompts=doc.split('## Start with a free search')[1].split('Open [Civil Code')[0]
+  assert.equal(prompts.match(/search_law/g).length,3)
+  assert.equal(prompts.match(/LEX/g).length,3)
+  assert.match(doc,/OAuth/)
+  assert.match(doc,/around 80 LEX/)
+  assert.doesNotMatch(doc,/\?key=|lgk_/)
+})

@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.infolegalge/legal-ge",
   "title": "Legal.ge — Georgian Legal Research",
-  "description": "Research Georgian law, historical statutes and court decisions with AILI. Find legal specialists.",
-  "version": "0.3.0",
-  "websiteUrl": "https://legal.ge/en/developers",
+  "description": "Search Georgian law for free. Check past versions and court decisions with source links.",
+  "version": "0.3.1",
+  "websiteUrl": "https://legal.ge/en/mcp",
   "repository": {
     "url": "https://github.com/infolegalge/legal.ge-mcp",
     "source": "github"

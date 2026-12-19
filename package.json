@@ -27,7 +27,7 @@
   ],
   "author": "legal.ge",
   "license": "MIT",
-  "homepage": "https://legal.ge/en/developers",
+  "homepage": "https://legal.ge/en/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/infolegalge/legal.ge-mcp.git"

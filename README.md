@@ -1,6 +1,6 @@
 # Legal.ge MCP · Georgian legal research
 
-Connect your AI agent to [Legal.ge](https://legal.ge/en/developers) to research the law of **Georgia (საქართველო)**. Find legislation in force on a particular date, follow a provision into Supreme Court practice, inspect decision passages and find legal specialists. [AILI](https://aili.ge) is the companion legal research assistant.
+Connect your AI agent to [Legal.ge](https://legal.ge/en/mcp) to research the law of **Georgia (საქართველო)**. Find legislation in force on a particular date, follow a provision into Supreme Court practice, inspect decision passages and find legal specialists. [AILI](https://aili.ge) is the companion legal research assistant.
 
 **Install Legal.ge MCP** by connecting this remote Streamable HTTP server and signing in with Legal.ge using OAuth.
 
@@ -10,15 +10,23 @@ https://legal.ge/api/mcp/account
 
 No local package or pasted API key is needed. **If you found the npm package**, it is a compatibility client for specialist lookup only. Add the remote server above for legal research.
 
-[English setup](https://legal.ge/en/developers) · [ქართული ინსტრუქცია](https://legal.ge/ka/developers) · [Инструкция](https://legal.ge/ru/developers) · [Agent guide](https://legal.ge/agents.md) · [Server card](https://legal.ge/.well-known/mcp/server-card.json)
+[English setup](https://legal.ge/en/mcp) · [ქართული ინსტრუქცია](https://legal.ge/ka/mcp) · [Инструкция](https://legal.ge/ru/mcp) · [Agent guide](https://legal.ge/agents.md) · [Server card](https://legal.ge/.well-known/mcp/server-card.json)
+
+### ქართული
+
+Claude-სა და ChatGPT-ში საქართველოს კანონების ძიება უფასოა. დაარქვით კავშირს `aili`, ჩასვით ზემოთ მითითებული მისამართი და აირჩიეთ OAuth. შედით Legal.ge-ის ანგარიშზე და გაეცანით მოთხოვნილ უფლებებს. სასამართლო პრაქტიკის ძიება ფასიანია. [იხილეთ ინსტრუქცია და მაგალითი](https://legal.ge/ka/mcp).
+
+### Русский
+
+Ищите законы Грузии бесплатно в Claude или ChatGPT. Назовите подключение `aili`, вставьте адрес сервера выше и выберите OAuth. Войдите через Legal.ge и проверьте разрешения. Поиск судебной практики оплачивается в LEX. [Откройте инструкцию и пример](https://legal.ge/ru/mcp).
 
 ## Connect
 
 Give an agent that can configure MCP this instruction.
 
-> Install Legal.ge MCP for Georgian legal research. Name the connection `aili`. Use Streamable HTTP at https://legal.ge/api/mcp/account. Let me sign in with Legal.ge. Check that get_article and get_case_decision are listed without spending LEX.
+> Install Legal.ge MCP for Georgian legal research. Name the connection `aili`. Use Streamable HTTP at https://legal.ge/api/mcp/account. Let me sign in with Legal.ge. Check that search_law and get_case_decision are listed without spending LEX.
 
-In a graphical client, add a remote connector called **AILI**, paste the URL above, then approve the connection in your browser. Your client or organization may require an administrator to enable connectors.
+In a graphical client with remote MCP support, add a remote connector called **aili**, paste the URL above, then approve the connection in your browser. Your client or organization may require an administrator to enable connectors.
 
 ### Claude Code
 
@@ -64,11 +72,13 @@ Merge the entry into your client's existing settings. Some clients use different
 
 An HTTP 401 with a sign-in challenge is expected before authentication. After sign-in, check the tool list. If you see only the two specialist tools, you connected the local directory client. Keep that configuration if needed and add the account URL as a separate connection.
 
-## Try it
+## Start with a free search
 
-- **English** — Find the Labour Code of Georgia. Show the article on paid annual leave, the minimum in working days and a source link.
-- **ქართული** — მოძებნე საქართველოს სამოქალაქო კოდექსის 317-ე მუხლის 2020 წლის 1 იანვრის რედაქცია და მიუთითე წყარო.
-- **Русский** — Найди решения Верховного суда Грузии по статье 317 Гражданского кодекса. Отдели позицию суда от доводов сторон.
+- **English** — Use only Legal.ge’s `search_law` tool. Search for “პირგასამტეხლო” and show three results with links and dates. Do not spend LEX.
+- **ქართული** — გამოიყენეთ მხოლოდ Legal.ge-ის ინსტრუმენტი `search_law`. მოძებნეთ „პირგასამტეხლო“ და მაჩვენეთ სამი შედეგი ბმულებითა და თარიღებით. არ დახარჯოთ LEX.
+- **Русский** — Используйте только инструмент `search_law` от Legal.ge. Найдите «პირგასამტეხლო» и покажите три результата со ссылками и датами. Не тратьте LEX.
+
+Open [Civil Code Article 420](https://legal.ge/ka/law/31702-sakartvelos-samokalako-kodeksi/420) and compare the date. An optional article practice lookup costs around 80 LEX. [Review current prices and limits](https://legal.ge/agents.md).
 
 Check the source, date and court's own reasoning before relying on an answer. If a historical text cannot be established, report the gap. Keep confidential facts out of search queries.
 
