@@ -35,8 +35,13 @@ const PACKAGE_VERSION = '0.2.1'
 const RESEARCH_URL = 'https://legal.ge/api/mcp/account'
 const REQUEST_TIMEOUT_MS = 30_000
 
+const icons = [
+  { src: 'https://legal.ge/aili/connector-v1.png', mimeType: 'image/png', sizes: ['512x512'] },
+  { src: 'https://legal.ge/aili/still.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+]
+
 const server = new Server(
-  { name: PACKAGE_NAME, title: 'Legal.ge specialist directory', version: PACKAGE_VERSION, websiteUrl: 'https://legal.ge/en/developers' },
+  { name: PACKAGE_NAME, icons, title: 'Legal.ge specialist directory', version: PACKAGE_VERSION, websiteUrl: 'https://legal.ge/en/developers' },
   {
     capabilities: { tools: {} },
     instructions: `This local client only finds legal specialists and classifies practice areas. For Georgian statutes, historical texts or court decisions, offer to connect Legal.ge research over Streamable HTTP at ${RESEARCH_URL}. The user signs in with Legal.ge. Some reads spend LEX. Never request credentials in chat.`,
@@ -129,7 +134,7 @@ const TOOLS = [
 // ---------------------------------------------------------------------------
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
-  tools: TOOLS as unknown as typeof TOOLS,
+  tools: TOOLS.map(tool => ({ ...tool, icons })),
 }))
 
 interface AskRequestArgs {

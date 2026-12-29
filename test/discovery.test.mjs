@@ -41,3 +41,23 @@ test('the hosted listing and local package lead to the multilingual setup guide'
   assert.match(doc,/around 80 LEX/)
   assert.doesNotMatch(doc,/\?key=|lgk_/)
 })
+test('the local client and hosted registry advertise the same AILI portrait', async () => {
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
+  const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js')
+  const { fileURLToPath } = await import('node:url')
+  const client = new Client({ name: 'discovery-test', version: '1' })
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: ['--import', 'tsx', fileURLToPath(new URL('../src/index.ts', import.meta.url))],
+  })
+  try {
+    await client.connect(transport)
+    assert.equal(listing.icons[0].src, 'https://legal.ge/aili/connector-v1.png')
+    assert.deepEqual(client.getServerVersion().icons, listing.icons)
+    const { tools } = await client.listTools()
+    assert.deepEqual(tools.map(tool => tool.name), ['find_legal_specialists', 'classify_legal_intent'])
+    for (const tool of tools) assert.deepEqual(tool.icons, listing.icons)
+  } finally {
+    await client.close()
+  }
+})

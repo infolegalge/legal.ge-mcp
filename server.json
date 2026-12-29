@@ -11,9 +11,14 @@
   },
   "icons": [
     {
-      "src": "https://legal.ge/apple-touch-icon.png",
+      "src": "https://legal.ge/aili/connector-v1.png",
       "mimeType": "image/png",
-      "sizes": ["180x180"]
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://legal.ge/aili/still.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
     }
   ],
   "remotes": [
